@@ -232,6 +232,8 @@ def infer_social_network(url: str) -> str | None:
     normalized = normalize_url_scheme((url or '').strip()).lower()
     if not normalized or not is_http_url(normalized):
         return None
+    if not urlsplit(normalized).netloc:
+        return None
     target = _strip_scheme_and_www(normalized)
     for key, spec in SOCIAL_LINK_SPECS.items():
         if key == 'website':
